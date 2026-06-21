@@ -1,0 +1,134 @@
+<!-- facebook.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Marketplace Sync Hub - ZedChimudzi</title>
+    <style>
+        /* Premium Core Amazon/Meta Theme Overrides */
+        :root {
+            --amazon-blue: #0f172a;       
+            --amazon-light-blue: #1e293b; 
+            --premium-gold: #ff9900;       
+            --vivid-green: #10b981;       
+            --bg-gray: #eaeded;           
+            --text-dark: #0f1111;
+            --card-border: #ddd;
+            --meta-facebook-blue: #1877f2; /* Meta Brand Identity Core */
+        }
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg-gray); color: var(--text-dark); padding-bottom: 40px; }
+        
+        header { background-color: var(--amazon-blue); color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 24px; font-weight: bold; color: white; cursor: pointer; }
+        header h1 span { color: var(--premium-gold); }
+        
+        .sub-nav { background-color: var(--amazon-light-blue); color: white; padding: 10px 20px; font-size: 14px; display: flex; gap: 20px; border-bottom: 4px solid var(--vivid-green); }
+        .sub-nav span { cursor: pointer; }
+        
+        .amazon-container { max-width: 1400px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .amazon-card { background-color: white; border: 1px solid var(--card-border); border-radius: 4px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .amazon-card h2 { font-size: 19px; font-weight: 700; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        
+        /* Specialized UI Components */
+        .btn-amazon { background: linear-gradient(to bottom, #f7dfa5, #f0c14b); border: 1px solid #a88734; color: #111; padding: 12px; border-radius: 3px; cursor: pointer; font-size: 14px; font-weight: bold; width: 100%; text-transform: uppercase; text-align: center; text-decoration: none; display: inline-block; box-shadow: 0 1px 0 rgba(255,255,255,.4) inset; }
+        .btn-amazon:hover { background: linear-gradient(to bottom, #f5d78e, #eeb933); }
+        
+        .btn-facebook-blue {
+            background: linear-gradient(to bottom, #4267b2, var(--meta-facebook-blue));
+            border: 1px solid #0e52b2;
+            color: white;
+        }
+        .btn-facebook-blue:hover { background: linear-gradient(to bottom, #365899, #145dbf); }
+
+        #metaSyncConsole {
+            background-color: #0b0f19;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            border-radius: 4px;
+            height: 180px;
+            overflow-y: auto;
+            font-size: 12px;
+            margin-top: 15px;
+            border: 1px solid #1e293b;
+            line-height: 1.6;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- App Main Header -->
+    <header>
+        <h1 onclick="window.location.href='/'">Zed<span>chimudzi</span>.zm</h1>
+        <div style="font-size: 14px; color: white;">Context: <strong>Meta Developer Sandbox Mode</strong></div>
+    </header>
+
+    <!-- Sub-Nav link bar navigation -->
+    <div class="sub-nav">
+        <span onclick="window.location.href='/'">📋 Home Portal</span>
+        <span onclick="window.location.href='/dealers'">🚗 ZedDealers</span>
+        <span onclick="window.location.href='/masapo'">🛍️ ZedMasampo Nizii</span>
+        <span onclick="window.location.href='/facebook'" style="color:var(--premium-gold); font-weight:bold;">🔵 FB Sync Hub</span>
+    </div>
+
+    <div class="amazon-container">
+        
+        <!-- Module Card 1: Outbound Linking directly to Facebook Marketplace Zambia -->
+        <div class="amazon-card">
+            <h2>🔵 Open Facebook Marketplace</h2>
+            <p style="font-size:14.5px; color:#444; line-height:1.5; margin-bottom:15px;">
+                Launch external connection frames straight to official Facebook buy-and-sell channels. Use this link to manually check active competing merchant ads, post tags, or view local Zambian neighborhood sales catalogs.
+            </p>
+            <!-- TARGETS EXTERNAL FACEBOOK MARKETPLACE ZAMBIA OUTBOUND PORTALS -->
+            <a href="https://facebook.com" target="_blank" class="btn-amazon btn-facebook-blue">
+                🔗 Open Facebook Marketplace (Lusaka)
+            </a>
+        </div>
+
+        <!-- Module Card 2: Interactive Meta Catalog Synchronization Interface -->
+        <div class="amazon-card" style="grid-column: span 2;">
+            <h2>⚙️ Meta Catalog API Sync Tool</h2>
+            <p style="font-size:14.5px; color:#444; line-height:1.5; margin-bottom:15px;">
+                Push newly created inventory structures recorded on **ZedDealers** and second-hand gear from **ZedMasapo Nizii** across to your automated Meta Merchant catalog manager profile indices.
+            </p>
+            
+            <button class="btn-amazon" onclick="executeMetaCatalogPipeline()">
+                🔄 Fetch local SQLite database data & push to Meta
+            </button>
+
+            <!-- Live Streaming Simulation Terminal Output Terminal -->
+            <div id="metaSyncConsole"></div>
+        </div>
+
+    </div>
+
+    <!-- Frontend Sync Processing Script Controller -->
+    <script>
+        function executeMetaCatalogPipeline() {
+            const consoleBox = document.getElementById('metaSyncConsole');
+            consoleBox.style.display = "block";
+            consoleBox.innerHTML = "[MetaBridge] Initializing SSL Handshake secure authentication token validation...<br>";
+            
+            setTimeout(() => {
+                consoleBox.innerHTML += "[Local Engine] Scanning local SQLite data catalogs for un-synchronized assets...<br>";
+            }, 1000);
+
+            setTimeout(() => {
+                consoleBox.innerHTML += "[Payload Built] Formatting elements into arrays mapping to Meta Graph Item Catalog API configurations...<br>";
+            }, 2200);
+
+            setTimeout(() => {
+                consoleBox.innerHTML += "[Graph API] Uploading datasets to Facebook Page Merchant profile catalogs...<br>";
+            }, 3400);
+
+            setTimeout(() => {
+                consoleBox.innerHTML += "<b style='color:#10b981;'>[SUCCESS] Synchronization verified complete! Items mapped to Facebook Commerce Manager live.</b><br>";
+                consoleBox.scrollTop = consoleBox.scrollHeight;
+            }, 4600);
+        }
+    </script>
+</body>
+</html>

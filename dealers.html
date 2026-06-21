@@ -1,0 +1,345 @@
+<!-- dealers.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZedDealers Showroom - Premium Assets</title>
+    <style>
+        :root {
+            --amazon-blue: #0f172a;
+            --amazon-light-blue: #1e293b;
+            --premium-gold: #ff9900;
+            --vivid-green: #10b981;
+            --bg-gray: #eaeded;
+            --text-dark: #0f1111;
+            --card-border: #ddd;
+        }
+        * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg-gray); color: var(--text-dark); padding-bottom: 40px; }
+        header { background-color: var(--amazon-blue); color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 24px; font-weight: bold; color: white; cursor: pointer; }
+        header h1 span { color: var(--premium-gold); }
+        .sub-nav { background-color: var(--amazon-light-blue); color: white; padding: 10px 20px; font-size: 14px; display: flex; gap: 20px; border-bottom: 4px solid var(--vivid-green); overflow-x: auto; align-items: center; }
+        .sub-nav span { cursor: pointer; transition: color 0.2s; white-space: nowrap; }
+        .sub-nav span:hover { color: var(--premium-gold); }
+
+        .stats-banner { max-width: 1450px; margin: 20px auto 0; padding: 0 20px; }
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+        .stat-card { background: linear-gradient(135deg, #1e293b, #0f172a); color: white; padding: 16px 20px; border-radius: 6px; border-left: 4px solid var(--premium-gold); }
+        .stat-card b { display: block; font-size: 22px; color: var(--premium-gold); margin-top: 4px; }
+        .stat-card small { font-size: 12px; opacity: 0.85; }
+
+        .master-layout-wrapper { display: flex; max-width: 1450px; margin: 20px auto; padding: 0 20px; gap: 20px; flex-wrap: wrap; }
+        .main-content-stream { flex: 3; min-width: 300px; }
+        .side-manual-panel { flex: 1; min-width: 320px; background-color: white; border: 1px solid var(--card-border); border-radius: 4px; padding: 20px; height: fit-content; border-top: 4px solid var(--premium-gold); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+
+        .amazon-card { background-color: white; border: 1px solid var(--card-border); border-radius: 4px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .amazon-card h2 { font-size: 19px; font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        label { display: block; font-size: 13px; font-weight: bold; margin-top: 10px; margin-bottom: 4px; color: #333; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #a6a9a9; border-radius: 3px; font-size: 14px; margin-bottom: 8px; background: #fff; }
+        textarea { min-height: 70px; resize: vertical; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .filter-bar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 15px; align-items: end; }
+        @media (max-width: 768px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
+
+        .btn-amazon { background: linear-gradient(to bottom, #f7dfa5, #f0c14b); border: 1px solid #a88734; color: #111; padding: 10px; border-radius: 3px; cursor: pointer; font-size: 13px; font-weight: bold; width: 100%; margin-top: 10px; }
+        .btn-amazon:hover { background: linear-gradient(to bottom, #f5d78e, #eeb933); }
+        .btn-green-action { background: linear-gradient(to bottom, #a7f3d0, #10b981); border: 1px solid #047857; color: white; }
+        .btn-amazon-checkout { background: linear-gradient(to bottom, #f7dfa5, #f0c14b); border: 1px solid #a88734; font-weight: bold; width: 100%; padding: 10px; margin-top: 10px; border-radius: 3px; cursor: pointer; font-size: 13px; text-align: center; }
+
+        .dealer-item-box { padding: 15px; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-left: 5px solid var(--premium-gold); box-shadow: 0 2px 5px rgba(0,0,0,0.02); flex-wrap: wrap; }
+        .dealer-item-box.seller-view { border-left-color: var(--vivid-green); background: #fafafa; }
+        .dealer-preview-img { width: 90px; height: 90px; object-fit: cover; border-radius: 4px; border: 1px solid #eee; background-color: #f8fafc; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+        .dealer-preview-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+        .dealer-details h4 { font-size: 16px; font-weight: bold; color: #0f172a; margin: 4px 0; }
+        .dealer-details .price-tag { color: #b45309; font-weight: bold; font-size: 15px; margin: 4px 0; }
+        .dealer-details small { color: #64748b; font-size: 12px; display: block; line-height: 1.4; }
+        .asset-type-badge { background: #eff6ff; color: #1d4ed8; font-size: 10px; font-weight: bold; padding: 2px 7px; border-radius: 4px; display: inline-block; margin-bottom: 4px; }
+        .status-badge { background: #f0fdf4; color: #16a34a; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 6px; }
+
+        .dealer-item-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 100px; }
+        .btn-wishlist { background: #fff; border: 1px solid #e2e8f0; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-size: 14px; }
+        .btn-wishlist.active { background: #fef2f2; border-color: #fca5a5; }
+        .btn-detail { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .btn-detail:hover { border-color: var(--premium-gold); }
+        .btn-remove-listing { background: #fee2e2; border: 1px solid #fca5a5; color: #b91c1c; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; white-space: nowrap; }
+        .btn-remove-cart-item { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 12px; margin-left: 6px; }
+
+        .showroom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .empty-feed-msg { color: #666; font-size: 13px; text-align: center; padding: 20px; }
+
+        .manual-btn { display: block; width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; margin-bottom: 8px; border-radius: 4px; cursor: pointer; text-align: left; font-weight: bold; font-size: 13px; }
+        .manual-btn:hover { background: #f1f5f9; border-color: var(--premium-gold); }
+        .cart-wrapper { border-top: 2px dashed #cbd5e1; margin-top: 20px; padding-top: 15px; }
+        .cart-item-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #eee; padding: 6px 0; font-size: 12.5px; color: #333; align-items: flex-start; }
+        .wishlist-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #eee; font-size: 12px; gap: 8px; }
+        .wishlist-row span:first-child { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .btn-wishlist-add { background: var(--premium-gold); border: none; color: #111; padding: 2px 8px; border-radius: 3px; cursor: pointer; font-size: 11px; font-weight: bold; margin-left: 6px; }
+
+        .finance-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-top: 15px; }
+        .finance-box h4 { font-size: 14px; margin-bottom: 8px; color: #0f172a; }
+        #financeResultLabel { font-size: 13px; color: #444; margin-top: 8px; line-height: 1.5; }
+
+        .momo-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .momo-modal-card { background: white; padding: 25px; border-radius: 8px; width: 100%; max-width: 520px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-top: 5px solid var(--premium-gold); max-height: 90vh; overflow-y: auto; }
+        .modal-action-btn { padding: 10px 15px; border-radius: 4px; border: none; font-weight: bold; cursor: pointer; font-size: 13px; margin-top: 10px; display: inline-block; text-decoration: none; text-align: center; color: white; width: 100%; background: #1e3a8a; }
+        .modal-img-placeholder { width: 100%; height: 180px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 64px; border-radius: 6px; margin-bottom: 15px; }
+        #modalItemImage img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 6px; margin-bottom: 15px; }
+
+        #dealerToast { position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: white; padding: 12px 20px; border-radius: 6px; font-size: 13px; z-index: 2000; opacity: 0; transform: translateY(10px); transition: all 0.3s; pointer-events: none; border-left: 4px solid var(--premium-gold); }
+        #dealerToast.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 onclick="window.location.href='/'">Zed<span>dealers</span>.zm</h1>
+        <div style="font-size: 14px; color: white;">Premium Vehicle & Property Showroom</div>
+    </header>
+
+    <div class="sub-nav">
+        <span onclick="window.location.href='/'">📋 Home Dashboard</span>
+        <span onclick="window.location.href='/dealers'" style="color:var(--premium-gold); font-weight:bold;">🚗 ZedDealers</span>
+        <span onclick="window.location.href='/masampo'">🛍️ ZedMasampo Nizii</span>
+        <span onclick="window.location.href='/checkout'">💳 Checkout</span>
+        <span onclick="window.location.href='/map'">📍 Live Map</span>
+    </div>
+
+    <!-- Live showroom stats -->
+    <div class="stats-banner">
+        <div class="stats-row">
+            <div class="stat-card"><small>Active Listings</small><b id="showroomItemCount">0</b></div>
+            <div class="stat-card"><small>Total Portfolio Value</small><b id="showroomTotalValue">K0.00</b></div>
+            <div class="stat-card"><small>Asset Classes</small><b>🚗 🏠 🚜</b></div>
+            <div class="stat-card"><small>Delivery Coverage</small><b>15 Cities</b></div>
+        </div>
+    </div>
+
+    <div class="master-layout-wrapper">
+        <div class="main-content-stream">
+
+            <!-- Dealer listing form -->
+            <div class="amazon-card">
+                <h2>📤 List a Premium Asset</h2>
+                <div class="form-grid">
+                    <div>
+                        <label>Asset Title</label>
+                        <input type="text" id="postTitle" placeholder="e.g. Toyota Hilux 2022 Double Cab">
+                        <label>Asset Type</label>
+                        <select id="postAssetType">
+                            <option value="Vehicle">🚗 Vehicle</option>
+                            <option value="Property">🏠 Property</option>
+                            <option value="Machinery">🚜 Machinery / Equipment</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Target Price (ZMW)</label>
+                        <input type="number" id="postPrice" placeholder="Price in Kwacha">
+                        <label>Location</label>
+                        <input type="text" id="postLocation" placeholder="e.g. Lusaka, Ndola">
+                    </div>
+                    <div>
+                        <label>Year (optional)</label>
+                        <input type="number" id="postYear" placeholder="e.g. 2022">
+                        <label>Mileage / Hours (optional)</label>
+                        <input type="number" id="postMileage" placeholder="e.g. 45000 km">
+                    </div>
+                    <div>
+                        <label>Condition</label>
+                        <select id="postCondition">
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                        </select>
+                        <label>Attach Photo</label>
+                        <input type="file" id="dealerImageFilePicker" accept="image/*" style="padding: 5px;">
+                    </div>
+                </div>
+                <label>Description</label>
+                <textarea id="postDescription" placeholder="Describe the asset — features, history, extras..."></textarea>
+                <button class="btn-amazon btn-green-action" onclick="handleDealerUpload()">Publish to ZedDealers Showroom</button>
+            </div>
+
+            <!-- Search & filter bar -->
+            <div class="amazon-card">
+                <h2>🔍 Browse Showroom Inventory</h2>
+                <div class="filter-bar">
+                    <div>
+                        <label>Search</label>
+                        <input type="text" id="dealerSearchInput" placeholder="Search by title or location...">
+                    </div>
+                    <div>
+                        <label>Asset Type</label>
+                        <select id="filterAssetType">
+                            <option value="All">All Types</option>
+                            <option value="Vehicle">🚗 Vehicles</option>
+                            <option value="Property">🏠 Property</option>
+                            <option value="Machinery">🚜 Machinery</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Max Price (ZMW)</label>
+                        <input type="number" id="filterMaxPrice" placeholder="No limit">
+                    </div>
+                    <div>
+                        <label>Sort By</label>
+                        <select id="sortDealerItems">
+                            <option value="newest">Newest First</option>
+                            <option value="price-asc">Price: Low → High</option>
+                            <option value="price-desc">Price: High → Low</option>
+                            <option value="year-desc">Year: Newest</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="dealerShowroomFeed" style="max-height: 520px; overflow-y: auto; padding-right: 5px;"></div>
+            </div>
+
+            <!-- Seller dashboard + finance calculator -->
+            <div class="showroom-grid">
+                <div class="amazon-card" style="border-top: 4px solid var(--vivid-green);">
+                    <h2>📈 Your Dealer Listings</h2>
+                    <div id="dealerSellerFeed" style="max-height: 320px; overflow-y: auto;"></div>
+                </div>
+                <div class="amazon-card">
+                    <h2>💰 Vehicle Finance Estimator</h2>
+                    <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Estimate monthly instalments before adding to cart.</p>
+                    <label>Asset Price (ZMW)</label>
+                    <input type="number" id="financeAssetPrice" placeholder="e.g. 485000">
+                    <label>Deposit (ZMW)</label>
+                    <input type="number" id="financeDeposit" placeholder="e.g. 100000">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <label>Term (months)</label>
+                            <select id="financeMonths">
+                                <option value="24">24 months</option>
+                                <option value="36">36 months</option>
+                                <option value="48" selected>48 months</option>
+                                <option value="60">60 months</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Interest Rate (% APR)</label>
+                            <input type="number" id="financeRate" value="18" step="0.5">
+                        </div>
+                    </div>
+                    <button class="btn-amazon" id="runFinanceCalcBtn" style="margin-top: 8px;">Calculate Monthly Payment</button>
+                    <div class="finance-box">
+                        <div id="financeResultLabel">Enter price and deposit to see your estimate.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar: tools, wishlist, cart -->
+        <div class="side-manual-panel">
+            <h3 style="font-size: 16px; margin-bottom: 12px; color: #0f172a; border-bottom: 1px solid #eee; padding-bottom: 6px;">⚙️ Dealer Tools</h3>
+            <button class="manual-btn" onclick="window.location.href='/map'">📍 Live Telemetry Map</button>
+            <button class="manual-btn" onclick="window.location.href='/tracker'">📈 Stock Tracker Pro</button>
+            <button class="manual-btn" onclick="window.location.href='/converter'">💵 Forex Exchange Desk</button>
+            <button class="manual-btn" onclick="window.location.href='/receipts'">🧾 Purchase Receipts</button>
+
+            <!-- Wishlist -->
+            <div class="cart-wrapper">
+                <h3 style="font-size: 14px; color: #0f172a; margin-bottom: 10px; display: flex; justify-content: space-between;">
+                    <span>❤️ Saved Wishlist</span>
+                    <span id="wishlistCount" style="background:#ef4444; color:white; padding:1px 6px; border-radius:10px; font-size:11px;">0</span>
+                </h3>
+                <div id="dealerWishlistItems" style="max-height: 100px; overflow-y: auto; margin-bottom: 10px;"></div>
+            </div>
+
+            <!-- Full cart module -->
+            <div class="cart-wrapper">
+                <h3 style="font-size: 14px; color: #0f172a; margin-bottom: 10px; display: flex; justify-content: space-between;">
+                    <span>🛒 Multi-Platform Cart</span>
+                    <span id="sidebarCartCount" style="background:var(--premium-gold); color:white; padding:1px 6px; border-radius:10px; font-size:11px;">0</span>
+                </h3>
+                <div id="sidebarCartItems" style="max-height: 120px; overflow-y: auto; margin-bottom: 10px; font-size: 12px; color: #555;"></div>
+
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                    <span>Cart Subtotal:</span>
+                    <b id="sidebarCartTotal">K0.00 ZMW</b>
+                </div>
+
+                <label>Shipping Destination</label>
+                <select id="shippingDestinationSelect" onchange="recalculateProvincialShippingFare()">
+                    <option value="0" data-hours="1">Lusaka (National Capital) - K0.00</option>
+                    <option value="180" data-hours="6">Ndola (Provincial Capital / CB) - K180.00</option>
+                    <option value="195" data-hours="5">Kitwe (Big Mining City / CB) - K195.00</option>
+                    <option value="150" data-hours="3">Kabwe (Provincial Capital / Central) - K150.00</option>
+                    <option value="220" data-hours="7">Livingstone (Provincial Capital / Southern) - K220.00</option>
+                    <option value="350" data-hours="12">Kasama (Provincial Capital / Northern) - K350.00</option>
+                    <option value="320" data-hours="9">Chipata (Provincial Capital / Eastern) - K320.00</option>
+                    <option value="290" data-hours="10">Mansa (Provincial Capital / Luapula) - K290.00</option>
+                    <option value="380" data-hours="14">Solwezi (Provincial Capital / NW) - K380.00</option>
+                    <option value="260" data-hours="8">Chinsali (Provincial Capital / Muchinga) - K260.00</option>
+                    <option value="420" data-hours="16">Mongu (Provincial Capital / Western) - K420.00</option>
+                    <option value="240" data-hours="7">Choma (Southern Province District Hub) - K240.00</option>
+                    <option value="80" data-hours="2">Kafue (Industrial Hub / Lusaka Province) - K80.00</option>
+                    <option value="190" data-hours="5">Monze (Agricultural Hub / Southern Province) - K190.00</option>
+                    <option value="170" data-hours="4">Pemba (Transit Hub / Southern Province) - K170.00</option>
+                </select>
+
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin:6px 0;">
+                    <span>Shipping / Delivery:</span>
+                    <span id="shippingPriceValueLabel">K0.00</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:14px; border-top:1px dashed #cbd5e1; padding-top:8px; margin-bottom:12px;">
+                    <span>Grand Total:</span>
+                    <span style="color:var(--vivid-green);" id="grandTotalValueLabel">K0.00 ZMW</span>
+                </div>
+
+                <label>Mobile Money Network</label>
+                <select id="cartMomoNetwork">
+                    <option value="MTN MoMo">MTN MoMo Gateway</option>
+                    <option value="Airtel Money">Airtel Money Mobile Portal</option>
+                    <option value="Zamtel Money">Zamtel Money System</option>
+                </select>
+
+                <label>MoMo Phone Number</label>
+                <input type="tel" id="momoPhoneNumberField" placeholder="e.g. 0977123456">
+
+                <button class="btn-amazon-checkout" onclick="executeMomoCheckout()">💳 Pay with Mobile Money</button>
+                <button class="btn-amazon-checkout" onclick="window.location.href='/checkout'">📋 Open Full Checkout</button>
+                <button class="btn-amazon-checkout" style="background:#ef4444; color:white; border-color:#b91c1c; margin-top:5px; padding:6px;" onclick="clearSidebarCart()">Clear Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item detail modal -->
+    <div class="momo-modal-overlay" id="dealerDetailModal">
+        <div class="momo-modal-card">
+            <div id="modalItemImage"></div>
+            <h3 id="modalItemTitle" style="margin-bottom: 8px;"></h3>
+            <div id="modalItemPrice" style="color:#b45309; font-weight:bold; font-size:18px; margin-bottom:10px;"></div>
+            <div id="modalItemMeta" style="font-size:12px; color:#64748b; margin-bottom:12px; line-height:1.6;"></div>
+            <p id="modalItemDescription" style="font-size:13px; color:#444; line-height:1.5; margin-bottom:15px;"></p>
+            <button class="modal-action-btn" id="modalAddToCartBtn" style="background:var(--premium-gold); color:#111;">🛒 Add to Cart</button>
+            <button class="modal-action-btn" style="background:#64748b; margin-top:8px;" onclick="document.getElementById('dealerDetailModal').style.display='none'">Close</button>
+        </div>
+    </div>
+
+    <!-- Post-purchase modal -->
+    <div class="momo-modal-overlay" id="postPurchaseModalOverlay">
+        <div class="momo-modal-card">
+            <h3>🎉 Asset Purchase Confirmed!</h3>
+            <p style="font-size: 13.5px; color: #444; line-height: 1.5; margin-bottom: 15px; margin-top:10px;">
+                Your mobile money payment was processed. Your premium asset order is now in the fulfillment pipeline.
+            </p>
+            <div style="background: #f1f5f9; padding: 12px; border-radius: 4px; font-size: 13px; margin-bottom: 15px; border-left: 4px solid var(--premium-gold);">
+                ⏳ <b>Logistics Tracking:</b><br>
+                Estimated delivery window: <span id="modalDeliveryHoursCountdownLabel" style="font-weight:bold; color:var(--vivid-green);">0</span> hours.
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="modal-action-btn" style="background:var(--vivid-green);" onclick="window.location.href='/map'">📍 Tracker Map</button>
+                <button class="modal-action-btn" onclick="window.location.href='/receipts'">🧾 View Receipts</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dealerToast"></div>
+
+    <script src="dealers.js"></script>
+</body>
+</html>

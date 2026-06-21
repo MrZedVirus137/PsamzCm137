@@ -1,0 +1,47 @@
+<!-- sms.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network SMS Handset Feed Logs</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header><h1 onclick="window.location.href='/'">Zed<span>chimudzi</span>.zm</h1></header>
+    <div class="sub-nav">
+        <span onclick="window.location.href='/'">📋 Home</span>
+        <span onclick="window.location.href='/library'">📚 ZedLibrary</span>
+        <span onclick="window.location.href='/sms'" style="color:#ff9900; font-weight:bold;">💬 Network SMS Logs</span>
+    </div>
+
+    <div class="amazon-container" style="max-width:650px;">
+        <div class="amazon-card">
+            <h2>💬 Local Incoming Network Carrier SMS Feed</h2>
+            <div class="sms-log-terminal" id="smsConsoleList" style="height:300px;">
+                <div class="sms-bubble-info">Loading active network text responses data profiles...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchSmsLogsHistory() {
+            const response = await fetch('/api/sms/history');
+            const data = await response.json();
+            const container = document.getElementById('smsConsoleList');
+            container.innerHTML = '';
+
+            if(data.length === 0) {
+                container.innerHTML = `<div class="sms-bubble-info">[Handset Idle] Waiting for financial PIN authorization triggers...</div>`;
+                return;
+            }
+
+            data.forEach(log => {
+                container.insertAdjacentHTML('beforeend', `<div class="sms-bubble-info"><b>[${log.timestamp}]</b> ${log.message}</div>`);
+            });
+        }
+        fetchSmsLogsHistory();
+        setInterval(fetchSmsLogsHistory, 2500); // Check for new texts every 2.5 seconds
+    </script>
+</body>
+</html>

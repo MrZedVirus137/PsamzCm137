@@ -1,0 +1,56 @@
+<!-- converter.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwacha Forex Converter - ZedChimudzi</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #eaeded; color: #0f1111; padding-bottom: 40px; }
+        header { background-color: #0f172a; color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 24px; font-weight: bold; color: white; cursor: pointer; }
+        header h1 span { color: #ff9900; }
+        .sub-nav { background-color: #1e293b; color: white; padding: 10px 20px; font-size: 14px; display: flex; gap: 20px; border-bottom: 4px solid #10b981; }
+        .sub-nav span { cursor: pointer; }
+        .amazon-container { max-width: 550px; margin: 20px auto; padding: 0 20px; }
+        .amazon-card { background-color: white; border: 1px solid #ddd; border-radius: 4px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .amazon-card h2 { font-size: 19px; font-weight: 700; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        label { display: block; font-size: 13px; font-weight: bold; margin-top: 10px; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #a6a9a9; border-radius: 3px; font-size: 14px; margin-bottom: 8px; }
+        .converter-result { margin-top: 15px; padding: 12px; background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; font-weight: bold; text-align: center; font-size: 16px; color: #15803d; }
+    </style>
+</head>
+<body>
+    <header><h1 onclick="window.location.href='/'">Zed<span>chimudzi</span>.zm</h1></header>
+    <div class="sub-nav">
+        <span onclick="window.location.href='/'">📋 Home</span>
+        <span onclick="window.location.href='/converter'" style="color:#ff9900; font-weight:bold;">💵 Forex Converter</span>
+    </div>
+    <div class="amazon-container">
+        <div class="amazon-card">
+            <h2>💵 ZMW Forex Exchange Desk</h2>
+            <label>Source Foreign Currency</label>
+            <select id="forexSource" onchange="runLiveConversion()">
+                <option value="USD">United States Dollar (USD)</option>
+                <option value="GBP">British Pound Sterling (GBP)</option>
+                <option value="ZAR">South African Rand (ZAR)</option>
+            </select>
+            <label>Amount to Exchange</label>
+            <input type="number" id="forexAmount" value="100" oninput="runLiveConversion()">
+            <div class="converter-result" id="conversionOutput">Calculating rate parameters...</div>
+        </div>
+    </div>
+    <script>
+        async function runLiveConversion() {
+            const currency = document.getElementById('forexSource').value;
+            const amount = document.getElementById('forexAmount').value;
+            if(!amount || amount <= 0) return;
+            const response = await fetch(`/api/forex/convert?source=${currency}&amount=${amount}`);
+            const data = await response.json();
+            document.getElementById('conversionOutput').innerText = `${amount} ${currency} = ${data.convertedAmount.toFixed(2)} ZMW`;
+        }
+        runLiveConversion();
+    </script>
+</body>
+</html>

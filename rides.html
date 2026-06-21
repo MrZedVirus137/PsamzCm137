@@ -1,0 +1,39 @@
+<!-- rides.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZedRides On-Demand Commuting</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #eaeded; color: #0f1111; padding-bottom: 40px; }
+        header { background-color: #0f172a; color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 24px; font-weight: bold; color: white; cursor: pointer; }
+        header h1 span { color: #ff9900; }
+        .sub-nav { background-color: #1e293b; color: white; padding: 10px 20px; font-size: 14px; border-bottom: 4px solid #10b981; }
+        .amazon-container { max-width: 600px; margin: 20px auto; padding: 0 20px; }
+        .amazon-card { background-color: white; border: 1px solid #ddd; border-radius: 4px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .amazon-card h2 { font-size: 19px; font-weight: 700; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        label { display: block; font-size: 13px; font-weight: bold; margin-top: 10px; margin-bottom: 4px; }
+        input { width: 100%; padding: 8px; border: 1px solid #a6a9a9; border-radius: 3px; font-size: 14px; margin-bottom: 8px; }
+        .btn-amazon { background: linear-gradient(to bottom, #f7dfa5, #f0c14b); border: 1px solid #a88734; color: #111; padding: 10px; border-radius: 3px; cursor: pointer; font-size: 13px; font-weight: bold; width: 100%; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header><h1 onclick="window.location.href='/'">Zed<span>chimudzi</span>.zm</h1></header>
+    <div class="sub-nav"><span onclick="window.location.href='/'" style="color:white; cursor:pointer;">📋 Home Dashboard</span></div>
+    <div class="amazon-container">
+        <div class="amazon-card">
+            <h2>🚕 Request a ZedRide</h2>
+            <label>Pickup Location</label>
+            <input type="text" value="Manda Hill Mall, Lusaka">
+            <label>Dropoff Destination</label>
+            <input type="text" value="Kenneth Kaunda Intl Airport">
+            <label>Estimated Cost (ZMW)</label>
+            <input type="text" value="K350.00" readonly style="background-color:#f3f4f6; font-weight:bold; color:#10b981;">
+            <button class="btn-amazon" onclick="alert('Driver match request dispatched successfully as a guest!')">Confirm Ride Booking</button>
+        </div>
+    </div>
+</body>
+</html>

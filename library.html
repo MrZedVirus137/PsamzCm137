@@ -1,0 +1,699 @@
+<!-- library.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZedLibrary Digital Vault</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #eaeded; color: #0f1111; padding-bottom: 40px; }
+        header { background-color: #0f172a; color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 24px; font-weight: bold; color: white; cursor: pointer; }
+        header h1 span { color: #ff9900; }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        .cart-icon { position: relative; cursor: pointer; font-size: 24px; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: #ff9900; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; }
+        .sub-nav { background-color: #1e293b; color: white; padding: 10px 20px; font-size: 14px; border-bottom: 4px solid #10b981; }
+        .sub-nav span { cursor: pointer; margin-right: 20px; }
+        .sub-nav span:hover { color: #ff9900; }
+        .amazon-container { max-width: 900px; margin: 20px auto; padding: 0 20px; }
+        .amazon-card { background-color: white; border: 1px solid #ddd; border-radius: 4px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .amazon-card h2 { font-size: 19px; font-weight: 700; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        label { display: block; font-size: 13px; font-weight: bold; margin-top: 10px; margin-bottom: 4px; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #a6a9a9; border-radius: 3px; font-size: 14px; margin-bottom: 8px; }
+        textarea { resize: vertical; min-height: 80px; }
+        .btn-amazon { background: linear-gradient(to bottom, #f7dfa5, #f0c14b); border: 1px solid #a88734; color: #111; padding: 10px; border-radius: 3px; cursor: pointer; font-size: 13px; font-weight: bold; width: 100%; }
+        .btn-amazon:hover { background: linear-gradient(to bottom, #f5d78e, #eeb933); }
+        .btn-secondary { background: linear-gradient(to bottom, #e7e9ec, #d7d9db); border: 1px solid #adb1b8; color: #111; padding: 10px; border-radius: 3px; cursor: pointer; font-size: 13px; font-weight: bold; margin-right: 10px; }
+        .btn-delete { background: linear-gradient(to bottom, #ff6b6b, #ee5a5a); border: 1px solid #cc4444; color: white; padding: 6px 12px; border-radius: 3px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .btn-cart { background: linear-gradient(to bottom, #10b981, #059669); border: 1px solid #047857; color: white; padding: 8px 15px; border-radius: 3px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .btn-cart:hover { background: linear-gradient(to bottom, #059669, #047857); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .library-item { background: white; border: 1px solid #ddd; border-radius: 4px; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .library-item:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+        .library-item.free { border: 2px solid #10b981; }
+        .library-item h3 { font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #0f172a; }
+        .library-item .author { font-size: 13px; color: #666; margin-bottom: 8px; }
+        .library-item .category { font-size: 12px; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-bottom: 8px; }
+        .library-item .price { font-size: 16px; font-weight: bold; color: #10b981; margin-bottom: 10px; }
+        .library-item .price.free { color: #10b981; font-size: 18px; }
+        .library-item .description { font-size: 13px; color: #555; line-height: 1.4; margin-bottom: 12px; }
+        .library-item .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .notification { position: fixed; top: 20px; right: 20px; background: #10b981; color: white; padding: 15px 25px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; display: none; }
+        .notification.error { background: #ef4444; }
+        .empty-state { text-align: center; padding: 40px; color: #666; }
+        .empty-state h3 { font-size: 18px; margin-bottom: 10px; }
+        .stats-bar { display: flex; justify-content: space-around; background: #f0f4f8; padding: 15px; border-radius: 4px; margin-bottom: 20px; }
+        .stat-item { text-align: center; }
+        .stat-item .number { font-size: 24px; font-weight: bold; color: #0f172a; }
+        .stat-item .label { font-size: 12px; color: #666; }
+        .cart-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 15px; margin-top: 20px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #e2e8f0; }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item-info { flex: 1; }
+        .cart-item-title { font-weight: bold; font-size: 14px; }
+        .cart-item-price { color: #10b981; font-weight: bold; }
+        .cart-item-remove { color: #ef4444; cursor: pointer; font-size: 18px; margin-left: 10px; }
+        .cart-total { display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 2px solid #cbd5e1; margin-top: 15px; font-weight: bold; font-size: 18px; }
+        .free-badge { background: #10b981; color: white; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; margin-left: 5px; }
+        .links-list { list-style: none; }
+        .links-list li { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .links-list li:last-child { border-bottom: none; }
+        .links-list a { color: #0369a1; text-decoration: none; font-weight: bold; }
+        .links-list a:hover { text-decoration: underline; }
+        .links-list .description { color: #666; font-size: 13px; margin-top: 5px; }
+        .payment-processor { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px; margin-top: 15px; }
+        .payment-processor h3 { margin-bottom: 10px; }
+        .payment-status { background: rgba(255,255,255,0.1); padding: 15px; border-radius: 4px; margin-top: 10px; }
+        .mobile-money-btn { background: white; color: #333; padding: 12px 20px; border-radius: 4px; border: none; cursor: pointer; font-weight: bold; margin: 5px; width: 100px; }
+        .mobile-money-btn:hover { background: #f0f0f0; }
+        .mobile-money-btn.airtel { background: #ed1c24; color: white; }
+        .mobile-money-btn.mtn { background: #ffcc00; color: #333; }
+        .mobile-money-btn.zamtel { background: #006633; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 onclick="window.location.href='/'">Zed<span>chimudzi</span>.zm</h1>
+        <div class="header-right">
+            <div class="cart-icon" onclick="showTab('cart')">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+    <div class="sub-nav">
+        <span onclick="showTab('catalog')">📚 Library Catalog</span>
+        <span onclick="showTab('free')">🆓 Free Resources</span>
+        <span onclick="showTab('links')">🔗 External Links</span>
+        <span onclick="showTab('post')">➕ Post New Item</span>
+        <span onclick="showTab('cart')">� Cart (<span id="navCartCount">0</span>)</span>
+        <span onclick="window.location.href='/'" style="color:#ff9900;">📋 Home Dashboard</span>
+    </div>
+    <div class="amazon-container">
+        <!-- Library Catalog Tab -->
+        <div id="catalog-tab" class="tab-content active">
+            <div class="amazon-card">
+                <h2>📚 Library Catalog</h2>
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="number" id="totalItems">0</div>
+                        <div class="label">Total Items</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number" id="totalCategories">0</div>
+                        <div class="label">Categories</div>
+                    </div>
+                </div>
+                <div id="libraryGrid" class="library-grid">
+                    <!-- Items will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Free Resources Tab -->
+        <div id="free-tab" class="tab-content">
+            <div class="amazon-card">
+                <h2>🆓 Free Books & Resources</h2>
+                <p style="margin-bottom: 15px; color: #666;">Access these free educational resources without any payment</p>
+                <div id="freeGrid" class="library-grid">
+                    <!-- Free items will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- External Links Tab -->
+        <div id="links-tab" class="tab-content">
+            <div class="amazon-card">
+                <h2>🔗 External Book & Paper Resources</h2>
+                <p style="margin-bottom: 15px; color: #666;">Explore these external platforms to find more books and academic papers</p>
+                <ul class="links-list">
+                    <li>
+                        <a href="https://www.google.com/scholar" target="_blank">Google Scholar</a>
+                        <div class="description">Free search engine for scholarly literature across many disciplines and sources</div>
+                    </li>
+                    <li>
+                        <a href="https://www.projectgutenberg.org" target="_blank">Project Gutenberg</a>
+                        <div class="description">Over 70,000 free eBooks - classic literature, out of copyright works</div>
+                    </li>
+                    <li>
+                        <a href="https://www.openlibrary.org" target="_blank">Open Library</a>
+                        <div class="description">Open, editable library catalog with millions of free books</div>
+                    </li>
+                    <li>
+                        <a href="https://www.jstor.org" target="_blank">JSTOR</a>
+                        <div class="description">Digital library of academic journals, books, and primary sources (some free content)</div>
+                    </li>
+                    <li>
+                        <a href="https://www.researchgate.net" target="_blank">ResearchGate</a>
+                        <div class="description">Professional network for scientists and researchers to share papers</div>
+                    </li>
+                    <li>
+                        <a href="https://www.scihub.se" target="_blank">Sci-Hub</a>
+                        <div class="description">Shadow library project that provides free access to research papers</div>
+                    </li>
+                    <li>
+                        <a href="https://www.pdfdrive.com" target="_blank">PDF Drive</a>
+                        <div class="description">Search engine for PDF files with millions of documents available</div>
+                    </li>
+                    <li>
+                        <a href="https://www.bookboon.com" target="_blank">Bookboon</a>
+                        <div class="description">Free ebooks and textbooks for students and professionals</div>
+                    </li>
+                    <li>
+                        <a href="https://www.zlibrary.org" target="_blank">Z-Library</a>
+                        <div class="description">One of the largest online libraries with free books and articles</div>
+                    </li>
+                    <li>
+                        <a href="https://archive.org" target="_blank">Internet Archive</a>
+                        <div class="description">Non-profit library of millions of free books, movies, software, and music</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Post New Item Tab -->
+        <div id="post-tab" class="tab-content">
+            <div class="amazon-card">
+                <h2>➕ Post New Library Item</h2>
+                <label>Item Title *</label>
+                <input type="text" id="postTitle" placeholder="Enter item title">
+                <label>Author/Creator *</label>
+                <input type="text" id="postAuthor" placeholder="Enter author or creator name">
+                <label>Category *</label>
+                <select id="postCategory">
+                    <option value="">Select category</option>
+                    <option value="Law">Law</option>
+                    <option value="Business">Business</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Education">Education</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Non-Fiction">Non-Fiction</option>
+                    <option value="Science">Science</option>
+                    <option value="Other">Other</option>
+                </select>
+                <label>Price (ZMW) *</label>
+                <input type="number" id="postPrice" placeholder="Enter price in ZMW (0 for free)" min="0">
+                <label>Description *</label>
+                <textarea id="postDescription" placeholder="Enter a detailed description of the item"></textarea>
+                <div style="margin-top: 15px;">
+                    <button class="btn-amazon" onclick="postItem()">Post Item</button>
+                    <button class="btn-secondary" onclick="clearPostForm()">Clear Form</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Tab -->
+        <div id="cart-tab" class="tab-content">
+            <div class="amazon-card">
+                <h2>� Shopping Cart</h2>
+                <div id="cartItems">
+                    <!-- Cart items will be dynamically loaded here -->
+                </div>
+                <div class="cart-total" id="cartTotalSection">
+                    <span>Total: <span id="cartTotal">ZMW 0</span></span>
+                    <button class="btn-amazon" style="width: auto;" onclick="showTab('checkout')">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout/Payment Tab -->
+        <div id="checkout-tab" class="tab-content">
+            <div class="amazon-card">
+                <h2>💳 Mobile Money Checkout</h2>
+                <div class="cart-section">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutItems"></div>
+                    <div class="cart-total">
+                        <span>Total to Pay: <span id="checkoutTotal">ZMW 0</span></span>
+                    </div>
+                </div>
+                
+                <div class="payment-processor">
+                    <h3>📱 Select Mobile Money Network</h3>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+                        <button class="mobile-money-btn airtel" onclick="selectPayment('airtel')">Airtel</button>
+                        <button class="mobile-money-btn mtn" onclick="selectPayment('mtn')">MTN</button>
+                        <button class="mobile-money-btn zamtel" onclick="selectPayment('zamtel')">Zamtel</button>
+                    </div>
+                    
+                    <div id="paymentDetails" style="display: none;">
+                        <label>Mobile Number *</label>
+                        <input type="tel" id="paymentPhone" placeholder="Enter your mobile number (e.g., 097XXXXXXX)">
+                        <label>Amount to Pay (ZMW) *</label>
+                        <input type="number" id="paymentAmount" readonly>
+                        <label>Account Name (for verification)</label>
+                        <input type="text" id="paymentName" placeholder="Enter account holder name">
+                        
+                        <div class="payment-status">
+                            <p><strong>Payment Instructions:</strong></p>
+                            <p id="paymentInstructions" style="font-size: 13px; margin-top: 10px;"></p>
+                        </div>
+                        
+                        <div style="margin-top: 15px;">
+                            <button class="btn-amazon" onclick="processMobilePayment()">Confirm Payment</button>
+                            <button class="btn-secondary" onclick="showTab('cart')">Back to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Initialize library data with sample items
+        const defaultLibraryItems = [
+            {
+                id: 1,
+                title: "Zambian Corporate Law Manual (v4)",
+                author: "Legal Publishers Zambia",
+                category: "Law",
+                price: 120,
+                description: "Comprehensive guide to Zambian corporate law, covering company formation, compliance, and regulatory frameworks."
+            },
+            {
+                id: 2,
+                title: "Business Management Essentials",
+                author: "Dr. Sarah Mwamba",
+                category: "Business",
+                price: 85,
+                description: "Fundamental principles of business management tailored for the Zambian market context."
+            },
+            {
+                id: 3,
+                title: "Introduction to Zambian History",
+                author: "Prof. John Banda",
+                category: "Education",
+                price: 65,
+                description: "An engaging overview of Zambia's rich history from pre-colonial times to the present day."
+            },
+            {
+                id: 4,
+                title: "Digital Marketing Strategies",
+                author: "Tech Solutions Ltd",
+                category: "Technology",
+                price: 95,
+                description: "Modern digital marketing techniques and strategies for businesses in the digital age."
+            },
+            {
+                id: 5,
+                title: "Constitutional Law Fundamentals",
+                author: "Legal Publishers Zambia",
+                category: "Law",
+                price: 0,
+                description: "FREE: Basic introduction to constitutional law principles and frameworks."
+            },
+            {
+                id: 6,
+                title: "Introduction to Programming",
+                author: "Code Academy",
+                category: "Technology",
+                price: 0,
+                description: "FREE: Beginner-friendly guide to programming concepts and basic coding skills."
+            }
+        ];
+
+        // Free books data
+        const freeBooksData = [
+            {
+                id: 101,
+                title: "Constitutional Law Fundamentals",
+                author: "Legal Publishers Zambia",
+                category: "Law",
+                price: 0,
+                description: "FREE: Basic introduction to constitutional law principles and frameworks."
+            },
+            {
+                id: 102,
+                title: "Introduction to Programming",
+                author: "Code Academy",
+                category: "Technology",
+                price: 0,
+                description: "FREE: Beginner-friendly guide to programming concepts and basic coding skills."
+            },
+            {
+                id: 103,
+                title: "Mathematics for Beginners",
+                author: "Education Hub",
+                category: "Education",
+                price: 0,
+                description: "FREE: Essential mathematical concepts and problem-solving techniques."
+            },
+            {
+                id: 104,
+                title: "Business Writing Guide",
+                author: "Professional Writers",
+                category: "Business",
+                price: 0,
+                description: "FREE: Comprehensive guide to effective business communication and writing."
+            }
+        ];
+
+        let selectedPaymentMethod = null;
+
+        // Load library items from localStorage or use defaults
+        function getLibraryItems() {
+            const stored = localStorage.getItem('libraryItems');
+            if (stored) {
+                return JSON.parse(stored);
+            }
+            localStorage.setItem('libraryItems', JSON.stringify(defaultLibraryItems));
+            return defaultLibraryItems;
+        }
+
+        // Save library items to localStorage
+        function saveLibraryItems(items) {
+            localStorage.setItem('libraryItems', JSON.stringify(items));
+        }
+
+        // Get cart from localStorage
+        function getCart() {
+            const stored = localStorage.getItem('libraryCart');
+            if (stored) {
+                return JSON.parse(stored);
+            }
+            return [];
+        }
+
+        // Save cart to localStorage
+        function saveCart(cart) {
+            localStorage.setItem('libraryCart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        // Update cart count display
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.length;
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('navCartCount').textContent = count;
+        }
+
+        // Show notification
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = isError ? 'notification error' : 'notification';
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Switch tabs
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            if (tabName === 'catalog') {
+                renderLibrary();
+            } else if (tabName === 'free') {
+                renderFreeBooks();
+            } else if (tabName === 'cart') {
+                renderCart();
+            } else if (tabName === 'checkout') {
+                renderCheckout();
+            }
+        }
+
+        // Render library catalog
+        function renderLibrary() {
+            const items = getLibraryItems();
+            const grid = document.getElementById('libraryGrid');
+            const totalItems = document.getElementById('totalItems');
+            const totalCategories = document.getElementById('totalCategories');
+            
+            totalItems.textContent = items.length;
+            const categories = [...new Set(items.map(item => item.category))];
+            totalCategories.textContent = categories.length;
+            
+            if (items.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><h3>No items in library</h3><p>Be the first to post an item!</p></div>';
+                return;
+            }
+            
+            grid.innerHTML = items.map(item => `
+                <div class="library-item ${item.price === 0 ? 'free' : ''}">
+                    <span class="category">${item.category}</span>
+                    <h3>${item.title} ${item.price === 0 ? '<span class="free-badge">FREE</span>' : ''}</h3>
+                    <div class="author">By ${item.author}</div>
+                    <div class="price ${item.price === 0 ? 'free' : ''}">${item.price === 0 ? 'FREE' : 'ZMW ' + item.price}</div>
+                    <div class="description">${item.description.substring(0, 100)}${item.description.length > 100 ? '...' : ''}</div>
+                    <div class="actions">
+                        ${item.price === 0 ? 
+                            '<button class="btn-amazon" onclick="downloadFreeItem(\'' + item.title + '\')">Download Free</button>' :
+                            '<button class="btn-cart" onclick="addToCart(' + item.id + ')">Add to Cart</button>'
+                        }
+                        <button class="btn-delete" onclick="deleteItem(${item.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render free books
+        function renderFreeBooks() {
+            const grid = document.getElementById('freeGrid');
+            
+            grid.innerHTML = freeBooksData.map(item => `
+                <div class="library-item free">
+                    <span class="category">${item.category}</span>
+                    <h3>${item.title} <span class="free-badge">FREE</span></h3>
+                    <div class="author">By ${item.author}</div>
+                    <div class="price free">FREE</div>
+                    <div class="description">${item.description}</div>
+                    <div class="actions">
+                        <button class="btn-amazon" onclick="downloadFreeItem('${item.title}')">Download Free</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Download free item
+        function downloadFreeItem(title) {
+            showNotification(`Downloading "${title}" - Free access granted!`);
+        }
+
+        // Add item to cart
+        function addToCart(itemId) {
+            const items = getLibraryItems();
+            const item = items.find(i => i.id === itemId);
+            
+            if (!item) {
+                showNotification('Item not found', true);
+                return;
+            }
+            
+            const cart = getCart();
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if (existingItem) {
+                showNotification('Item already in cart');
+                return;
+            }
+            
+            cart.push(item);
+            saveCart(cart);
+            showNotification(`${item.title} added to cart!`);
+        }
+
+        // Render cart
+        function renderCart() {
+            const cart = getCart();
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalSection = document.getElementById('cartTotalSection');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-state"><h3>Your cart is empty</h3><p>Browse the catalog to add items</p></div>';
+                cartTotalSection.style.display = 'none';
+                return;
+            }
+            
+            cartTotalSection.style.display = 'flex';
+            
+            let total = 0;
+            cartItemsDiv.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">ZMW ${item.price}</div>
+                        </div>
+                        <span class="cart-item-remove" onclick="removeFromCart(${item.id})">×</span>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('cartTotal').textContent = `ZMW ${total}`;
+        }
+
+        // Remove item from cart
+        function removeFromCart(itemId) {
+            let cart = getCart();
+            cart = cart.filter(item => item.id !== itemId);
+            saveCart(cart);
+            renderCart();
+            showNotification('Item removed from cart');
+        }
+
+        // Render checkout
+        function renderCheckout() {
+            const cart = getCart();
+            const checkoutItemsDiv = document.getElementById('checkoutItems');
+            
+            if (cart.length === 0) {
+                showNotification('Your cart is empty', true);
+                showTab('catalog');
+                return;
+            }
+            
+            let total = 0;
+            checkoutItemsDiv.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">ZMW ${item.price}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('checkoutTotal').textContent = `ZMW ${total}`;
+            document.getElementById('paymentAmount').value = total;
+        }
+
+        // Select payment method
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            document.getElementById('paymentDetails').style.display = 'block';
+            
+            const instructions = {
+                'airtel': 'Dial *778# on your Airtel line and select "Make Payment" or use Airtel Money app',
+                'mtn': 'Dial *303# on your MTN line and select "Pay Bill" or use MTN Mobile Money app',
+                'zamtel': 'Dial *444# on your Zamtel line and select "Send Money" or use Zamtel Kwacha app'
+            };
+            
+            document.getElementById('paymentInstructions').textContent = instructions[method];
+            showNotification(`${method.charAt(0).toUpperCase() + method.slice(1)} Money selected`);
+        }
+
+        // Process mobile payment
+        function processMobilePayment() {
+            const phone = document.getElementById('paymentPhone').value;
+            const amount = document.getElementById('paymentAmount').value;
+            const name = document.getElementById('paymentName').value;
+            
+            if (!phone) {
+                showNotification('Please enter your mobile number', true);
+                return;
+            }
+            
+            if (!selectedPaymentMethod) {
+                showNotification('Please select a mobile money network', true);
+                return;
+            }
+            
+            // Simulate payment processing
+            showNotification(`Processing payment of ZMW ${amount} via ${selectedPaymentMethod}...`);
+            
+            setTimeout(() => {
+                showNotification('Payment successful! You will receive access instructions shortly.');
+                saveCart([]); // Clear cart after successful payment
+                showTab('catalog');
+            }, 2000);
+        }
+
+        // Post new item
+        function postItem() {
+            const title = document.getElementById('postTitle').value.trim();
+            const author = document.getElementById('postAuthor').value.trim();
+            const category = document.getElementById('postCategory').value;
+            const price = document.getElementById('postPrice').value;
+            const description = document.getElementById('postDescription').value.trim();
+            
+            // Validation
+            if (!title || !author || !category || price === '' || !description) {
+                showNotification('Please fill in all required fields', true);
+                return;
+            }
+            
+            if (price < 0) {
+                showNotification('Price cannot be negative', true);
+                return;
+            }
+            
+            const items = getLibraryItems();
+            const newItem = {
+                id: Date.now(),
+                title,
+                author,
+                category,
+                price: parseFloat(price),
+                description
+            };
+            
+            items.push(newItem);
+            saveLibraryItems(items);
+            
+            showNotification('Item posted successfully!');
+            clearPostForm();
+            renderLibrary();
+            showTab('catalog');
+        }
+
+        // Clear post form
+        function clearPostForm() {
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postAuthor').value = '';
+            document.getElementById('postCategory').value = '';
+            document.getElementById('postPrice').value = '';
+            document.getElementById('postDescription').value = '';
+        }
+
+        // Delete item
+        function deleteItem(id) {
+            if (!confirm('Are you sure you want to delete this item?')) {
+                return;
+            }
+            
+            let items = getLibraryItems();
+            items = items.filter(item => item.id !== id);
+            saveLibraryItems(items);
+            
+            showNotification('Item deleted successfully');
+            renderLibrary();
+        }
+
+        // Purchase specific item
+        function purchaseItem(title, price) {
+            document.getElementById('libBookTitle').value = title;
+            document.getElementById('libBookPrice').value = price;
+            showTab('purchase');
+            showNotification(`Selected: ${title}`);
+        }
+
+        // Process purchase (placeholder)
+        function processPurchase() {
+            const phone = document.getElementById('libPhone').value;
+            if (!phone) {
+                showNotification('Please enter your mobile number', true);
+                return;
+            }
+            showNotification('Purchase request submitted! You will receive payment instructions shortly.');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderLibrary();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

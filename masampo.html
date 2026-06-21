@@ -1,0 +1,200 @@
+<!-- masampo.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZedMasampo Nizii - Thrift Market Storefront</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #eaeded; color: #0f1111; padding-bottom: 40px; }
+        header { background-color: #0f172a; color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 24px; font-weight: bold; cursor: pointer; color: white; }
+        header h1 span { color: #ff9900; }
+        
+        .sub-nav { background-color: #1e293b; color: white; padding: 10px 20px; font-size: 14px; display: flex; gap: 20px; border-bottom: 4px solid #10b981; overflow-x: auto; align-items: center; }
+        .sub-nav span { cursor: pointer; transition: color 0.2s; white-space: nowrap; }
+        .sub-nav span:hover { color: #ff9900; }
+        
+        .master-layout-wrapper { display: flex; max-width: 1450px; margin: 20px auto; padding: 0 20px; gap: 20px; flex-wrap: wrap; }
+        .main-content-stream { flex: 3; min-width: 300px; }
+        .side-manual-panel { flex: 1; min-width: 320px; background-color: white; border: 1px solid #ddd; border-radius: 4px; padding: 20px; height: fit-content; border-top: 4px solid #ff9900; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+
+        .amazon-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .amazon-card { background-color: white; border: 1px solid #ddd; border-radius: 4px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .amazon-card h2 { font-size: 19px; font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        label { display: block; font-size: 13px; font-weight: bold; margin-top: 10px; margin-bottom: 4px; color: #333; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #a6a9a9; border-radius: 3px; font-size: 14px; margin-bottom: 8px; background: #fff; }
+        
+        .thrift-item-box { padding: 18px; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff; margin-bottom: 15px; border-left: 5px solid #ff9900; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02); gap: 15px; }
+        .thrift-details h4 { font-size: 17px; font-weight: bold; color: #0f172a; margin-bottom: 4px; }
+        .thrift-details .price-tag { color: #b45309; font-weight: bold; font-size: 15px; margin: 4px 0; }
+        .thrift-details .status-badge { background-color: #f0fdf4; color: #16a34a; font-weight: bold; font-size: 11px; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px; }
+        .thrift-details small { color: #64748b; font-size: 12px; display: block; }
+        
+        .product-preview-img { width: 90px; height: 90px; object-fit: cover; border-radius: 4px; border: 1px solid #eee; background-color: #f8fafc; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .btn-amazon { background: linear-gradient(to bottom, #f7dfa5, #f0c14b); border: 1px solid #a88734; color: #111; padding: 10px; border-radius: 3px; cursor: pointer; font-size: 13px; font-weight: bold; width: 100%; margin-top: 10px; }
+        .btn-amazon:hover { background: linear-gradient(to bottom, #f5d78e, #eeb933); }
+        .btn-green-action { background: linear-gradient(to bottom, #a7f3d0, #10b981); border: 1px solid #047857; color: white; }
+        .btn-amazon-checkout { background: linear-gradient(to bottom, #f7dfa5, #f0c14b); border: 1px solid #a88734; font-weight: bold; width: 100%; padding: 10px; margin-top: 10px; border-radius: 3px; cursor: pointer; font-size: 13px; text-align: center; }
+        
+        .manual-btn { display: block; width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; margin-bottom: 8px; border-radius: 4px; cursor: pointer; text-align: left; font-weight: bold; font-size: 13px; }
+        .manual-btn:hover { background: #f1f5f9; border-color: #ff9900; }
+        .cart-wrapper { border-top: 2px dashed #cbd5e1; margin-top: 20px; padding-top: 15px; }
+        .cart-item-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #eee; padding: 6px 0; font-size: 12.5px; color: #333; }
+        
+        .momo-options-grid { display: flex; gap: 10px; margin: 8px 0 12px 0; }
+        .momo-provider-label { flex: 1; padding: 10px; border: 1px solid var(--border-light); border-radius: 4px; font-size: 13px; font-weight: bold; text-align: center; cursor: pointer; background-color: #f8fafc; transition: all 0.2s; }
+        .momo-provider-label.selected { background-color: #fef3c7; border-color: #ff9900; color: #b45309; }
+
+        .momo-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .momo-modal-card { background: white; padding: 25px; border-radius: 8px; width: 100%; max-width: 480px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-top: 5px solid #ff9900; }
+        .modal-action-btn { padding: 10px 15px; border-radius: 4px; border: none; font-weight: bold; cursor: pointer; font-size: 13px; margin-top: 10px; display: inline-block; text-decoration: none; text-align: center; color: white; width: 100%; background: #1e3a8a; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 onclick="window.location.href='/'">Zed<span>masampo</span>.zm</h1>
+        <div style="font-size: 14px; color: white;">Unified Marketplace Showroom</div>
+    </header>
+
+    <div class="sub-nav">
+        <span onclick="window.location.href='/'">📋 Home Dashboard</span>
+        <span onclick="window.location.href='/dealers'">🚗 ZedDealers</span>
+        <span onclick="window.location.href='/masampo'" style="color:#ff9900; font-weight:bold;">🛍️ ZedMasampo Nizii</span>
+    </div>
+
+    <div class="master-layout-wrapper">
+        <div class="main-content-stream">
+            
+            <!-- 1. SELLER UPLOAD FORM -->
+            <div class="amazon-card" style="margin-bottom: 25px;">
+                <h2>📤 Seller Dashboard: Upload Item For Selling</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px;">
+                    <div>
+                        <label>Thrift Item Title Description</label>
+                        <input type="text" id="thriftTitle" placeholder="e.g. Clean Huawei P40 Pro">
+                        <label>Affordable Retail Price (ZMW)</label>
+                        <input type="number" id="thriftPrice" placeholder="e.g. 5200">
+                    </div>
+                    <div>
+                        <label>Item Quality Wear Condition</label>
+                        <select id="thriftCondition">
+                            <option value="Second Hand - Like New">Second Hand - Like New</option>
+                            <option value="Second Hand - Minor Scratches">Second Hand - Minor Scratches</option>
+                            <option value="Well Used - Working Fine">Well Used - Working Fine</option>
+                        </select>
+                        <label>Attach Verification Product Picture</label>
+                        <input type="file" id="thriftImageFilePicker" accept="image/*" style="padding: 5px;">
+                    </div>
+                </div>
+                <button class="btn-amazon btn-green-action" style="margin-top: 15px;" onclick="handleThriftUpload()">Publish to Active Market Channels</button>
+            </div>
+
+            <!-- STREAM SPLIT PANELS -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; width: 100%;">
+                
+                <!-- LEFT SHOWCASE: BUYER HUB -->
+                <div class="amazon-card">
+                    <h2>🛒 Buyer Hub: Marketplace Items On Sale</h2>
+                    <div id="cleanMasampoCatalogFeed" style="max-height: 520px; overflow-y: auto; padding-right: 5px; width: 100%;"></div>
+                </div>
+
+                <!-- RIGHT SHOWCASE: SELLER LEDGER HUB -->
+                <div class="amazon-card" style="border-top-color: #10b981;">
+                    <h2>📈 Seller Hub: Your Active Listed Goods Ledger</h2>
+                    <div id="sellerDashboardLiveFeed" style="max-height: 520px; overflow-y: auto; padding-right: 5px; width: 100%;">
+                        <p id="emptySellerMsg" style="color:#666; font-size:13px; text-align:center; padding:15px;">You haven't listed any items for sale yet.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR EXTENDED PANEL EXTENDED MANUAL TOOLS -->
+        <div class="side-manual-panel">
+            <h3 style="font-size: 16px; margin-bottom: 12px; color: #0f172a; border-bottom: 1px solid #eee; padding-bottom: 6px;">⚙️ Extended Tools Manual</h3>
+            <button class="manual-btn" onclick="window.location.href='/map'">📍 Live Telemetry Map</button>
+            <button class="manual-btn" onclick="window.location.href='/tracker'">📈 Stock Tracker Pro</button>
+            <button class="manual-btn" onclick="window.location.href='/converter'">💵 Forex Exchange Desk</button>
+
+            <!-- INTEGRATED SHOPPING CART SUMMARY MODULE -->
+            <div class="cart-wrapper">
+                <h3 style="font-size: 14px; color: #0f172a; margin-bottom: 10px; display: flex; justify-content: space-between;">
+                    <span>🛒 Multi-Platform Cart</span>
+                    <span id="sidebarCartCount" style="background:#ff9900; color:white; padding:1px 6px; border-radius:10px; font-size:11px;">0</span>
+                </h3>
+                <div id="sidebarCartItems" style="max-height: 120px; overflow-y:auto; margin-bottom: 10px; font-size: 12px; color:#555;"></div>
+
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                    <span>Cart Subtotal:</span>
+                    <b id="sidebarCartTotal">K0.00 ZMW</b>
+                </div>
+
+                <label>Shipping Destination</label>
+                <select id="shippingDestinationSelect" onchange="recalculateProvincialShippingFare()">
+                    <option value="0" data-hours="1">Lusaka (National Capital) - K0.00</option>
+                    <option value="180" data-hours="6">Ndola (Provincial Capital / CB) - K180.00</option>
+                    <option value="195" data-hours="5">Kitwe (Big Mining City / CB) - K195.00</option>
+                    <option value="150" data-hours="3">Kabwe (Provincial Capital / Central) - K150.00</option>
+                    <option value="220" data-hours="7">Livingstone (Provincial Capital / Southern) - K220.00</option>
+                    <option value="350" data-hours="12">Kasama (Provincial Capital / Northern) - K350.00</option>
+                    <option value="320" data-hours="9">Chipata (Provincial Capital / Eastern) - K320.00</option>
+                    <option value="290" data-hours="10">Mansa (Provincial Capital / Luapula) - K290.00</option>
+                    <option value="380" data-hours="14">Solwezi (Provincial Capital / NW) - K380.00</option>
+                    <option value="260" data-hours="8">Chinsali (Provincial Capital / Muchinga) - K260.00</option>
+                    <option value="420" data-hours="16">Mongu (Provincial Capital / Western) - K420.00</option>
+                    <option value="240" data-hours="7">Choma (Southern Province District Hub) - K240.00</option>
+                    <option value="80" data-hours="2">Kafue (Industrial Hub / Lusaka Province) - K80.00</option>
+                    <option value="190" data-hours="5">Monze (Agricultural Hub / Southern Province) - K190.00</option>
+                    <option value="170" data-hours="4">Pemba (Transit Hub / Southern Province) - K170.00</option>
+                </select>
+
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin:6px 0;">
+                    <span>Shipping / Delivery:</span>
+                    <span id="shippingPriceValueLabel">K0.00</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:14px; border-top:1px dashed #cbd5e1; padding-top:8px; margin-bottom:12px;">
+                    <span>Grand Total:</span>
+                    <span style="color:#10b981;" id="grandTotalValueLabel">K0.00 ZMW</span>
+                </div>
+
+                <label>Mobile Money Network</label>
+                <select id="cartMomoNetwork">
+                    <option value="MTN MoMo">MTN MoMo Gateway</option>
+                    <option value="Airtel Money">Airtel Money Mobile Portal</option>
+                    <option value="Zamtel Money">Zamtel Money System</option>
+                </select>
+
+                <label>MoMo Phone Number</label>
+                <input type="tel" id="momoPhoneNumberField" placeholder="e.g. 0977123456">
+
+                <button class="btn-amazon-checkout" onclick="executeMomoCheckout()">💳 Pay with Mobile Money</button>
+                <button class="btn-amazon-checkout" onclick="window.location.href='/checkout'">📋 Open Full Checkout</button>
+                <button class="btn-amazon-checkout" style="background:#ef4444; color:white; border-color:#b91c1c; margin-top:5px; padding:6px;" onclick="clearSidebarCart()">Clear Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post-Purchase Confirmation Modal -->
+    <div class="momo-modal-overlay" id="postPurchaseModalOverlay">
+        <div class="momo-modal-card">
+            <h3>🎉 Mobile Wallet Transaction Settled!</h3>
+            <p style="font-size: 13.5px; color: #444; line-height: 1.5; margin-bottom: 15px; margin-top:10px;">
+                Your mobile money wallet has been successfully debited. We have securely processed your multi-platform bulk orders.
+            </p>
+            <div style="background: #f1f5f9; padding: 12px; border-radius: 4px; font-size: 13px; margin-bottom: 15px; border-left: 4px solid #ff9900;">
+                ⏳ <b>Logistics Tracking Details:</b><br>
+                Estimated duration remaining for shipping: <span id="modalDeliveryHoursCountdownLabel" style="font-weight:bold; color:#10b981;">0</span> hours.
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="modal-action-btn" style="background:#10b981;" onclick="window.location.href='/map'">📍 Tracker Map</button>
+                <button class="modal-action-btn" onclick="window.location.href='/receipts'">🧾 View Receipts</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="masampo.js"></script>
+</body>
+</html>

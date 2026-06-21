@@ -1,0 +1,152 @@
+<!-- checkout.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout & Logistics Center - ZedChimudzi</title>
+    <style>
+        :root {
+            --amazon-blue: #0f172a;       
+            --amazon-light-blue: #1e293b; 
+            --premium-gold: #ff9900;       
+            --vivid-green: #10b981;       
+            --bg-gray: #eaeded;           
+            --text-dark: #0f1111;
+            --card-border: #ddd;
+        }
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg-gray); color: var(--text-dark); padding-bottom: 40px; }
+        header { background-color: var(--amazon-blue); color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 24px; font-weight: bold; color: white; cursor: pointer; }
+        header h1 span { color: var(--premium-gold); }
+        .sub-nav { background-color: var(--amazon-light-blue); color: white; padding: 10px 20px; font-size: 14px; border-bottom: 4px solid var(--vivid-green); }
+        .sub-nav span { cursor: pointer; }
+        .amazon-container { max-width: 1200px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .amazon-card { background-color: white; border: 1px solid var(--card-border); border-radius: 4px; padding: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); height: fit-content; }
+        .amazon-card h2 { font-size: 19px; font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        label { display: block; font-size: 13px; font-weight: bold; margin-top: 12px; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 3px; font-size: 14px; margin-bottom: 8px; background: #fff; }
+        .cart-item-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #eee; padding: 10px 0; font-size: 14px; }
+        .btn-checkout { background: linear-gradient(to bottom, #f7dfa5, #f0c14b); border: 1px solid #a88734; font-weight: bold; width: 100%; padding: 12px; margin-top: 15px; border-radius: 3px; cursor: pointer; font-size: 14px; text-transform: uppercase; text-align: center; }
+        .momo-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .momo-modal-card { background: white; padding: 25px; border-radius: 8px; width: 100%; max-width: 480px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-top: 5px solid #ff9900; }
+        .modal-action-btn { padding: 10px 15px; border-radius: 4px; border: none; font-weight: bold; cursor: pointer; font-size: 13px; margin-top: 10px; display: inline-block; text-decoration: none; text-align: center; color: white; }
+        .btn-choice-map { background: #10b981; margin-right: 10px; }
+        .btn-choice-receipt { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 onclick="window.location.href='/'">Zed<span>chimudzi</span>.zm</h1>
+        <div style="font-size: 14px; color: white;">Logistics Fulfillment Center</div>
+    </header>
+
+    <div class="sub-nav"><span onclick="window.location.href='/'">📋 Return to Dashboard</span></div>
+
+    <div class="amazon-container">
+        
+        <!-- Column 1: Items Ledger -->
+        <div class="amazon-card">
+            <h2>🛒 Review Ordered Asset Packages</h2>
+            <div id="cartListContainer"></div>
+
+            <label>Shipping Destination (Capitals, Big Cities & Towns)</label>
+            <select id="shippingDestinationSelect" onchange="recalculateFares()">
+                <option value="0" data-hours="1">Lusaka (National Capital) - K0.00</option>
+                <option value="180" data-hours="6">Ndola (Provincial Capital / CB) - K180.00</option>
+                <option value="195" data-hours="5">Kitwe (Big Mining City / CB) - K195.00</option>
+                <option value="150" data-hours="3">Kabwe (Provincial Capital / Central) - K150.00</option>
+                <option value="220" data-hours="7">Livingstone (Provincial Capital / Southern) - K220.00</option>
+                <option value="350" data-hours="12">Kasama (Provincial Capital / Northern) - K350.00</option>
+                <option value="320" data-hours="9">Chipata (Provincial Capital / Eastern) - K320.00</option>
+                <option value="290" data-hours="10">Mansa (Provincial Capital / Luapula) - K290.00</option>
+                <option value="380" data-hours="14">Solwezi (Provincial Capital / NW) - K380.00</option>
+                <option value="260" data-hours="8">Chinsali (Provincial Capital / Muchinga) - K260.00</option>
+                <option value="420" data-hours="16">Mongu (Provincial Capital / Western) - K420.00</option>
+                <option value="240" data-hours="7">Choma (Southern Province District Hub) - K240.00</option>
+                <option value="80" data-hours="2">Kafue (Industrial Hub / Lusaka Province) - K80.00</option>
+                <option value="190" data-hours="5">Monze (Agricultural Hub / Southern Province) - K190.00</option>
+                <option value="170" data-hours="4">Pemba (Transit Hub / Southern Province) - K170.00</option>
+            </select>
+        </div>
+
+        <!-- Column 2: The Automating Pricing Engine Displays -->
+        <div class="amazon-card">
+            <h2>💰 Pricing Breakdown</h2>
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px;">
+                <span>Cart Subtotal (All Platforms):</span><span id="subtotalLabel">K0.00</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px;">
+                <span>Shipping Price / Delivery:</span><span id="shippingPriceValueLabel">K0.00</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:15px; border-top:1px dashed #ccc; padding-top:8px; margin-bottom:15px;">
+                <span>Grand Total:</span><span style="color:#10b981;" id="grandTotalValueLabel">K0.00 ZMW</span>
+            </div>
+
+            <label>Select Mobile Payment Method</label>
+            <select id="cartMomoNetwork">
+                <option value="MTN MoMo">MTN MoMo Gateway</option>
+                <option value="Airtel Money">Airtel Money Mobile Portal</option>
+                <option value="Zamtel Money">Zamtel Money System</option>
+            </select>
+
+            <button class="btn-checkout" onclick="submitFinalCheckout()">Confirm Purchase</button>
+            <button class="btn-checkout" style="background:#ef4444; color:white; border-color:#b91c1c; margin-top:5px; padding:8px;" onclick="clearCart()">Clear Items</button>
+        </div>
+    </div>
+
+    <!-- FIXED & CLOSED: Complete Post-Purchase Modal and Scripts -->
+    <div class="momo-modal-overlay" id="postPurchaseModalOverlay">
+        <div class="momo-modal-card">
+            <h3>🎉 Mobile Wallet Transaction Settled!</h3>
+            <p style="font-size: 13.5px; color: #444; line-height: 1.5; margin-bottom: 15px; margin-top:10px;">
+                Your mobile money wallet has been successfully debited. We have securely processed your multi-platform bulk orders. Choose your next action step module:
+            </p>
+            <div style="background: #f1f5f9; padding: 12px; border-radius: 4px; font-size: 13px; margin-bottom: 15px; border-left: 4px solid #ff9900;">
+                ⏳ <b>Logistics Tracking Details:</b><br>
+                Estimated duration remaining for shipping: <span id="modalDeliveryHoursCountdownLabel" style="font-weight:bold; color:#10b981;">0</span> hours.
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="modal-action-btn btn-choice-map" onclick="window.location.href='/map'">📍 Tracker Map</button>
+                <button class="modal-action-btn btn-choice-receipt" onclick="window.location.href='/receipts'">🧾 View Receipts</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let baseItemsCost = 0;
+
+        function loadItems() {
+            const cart = JSON.parse(localStorage.getItem('zed_cart')) || [];
+            const box = document.getElementById('cartListContainer');
+            
+            if(cart.length === 0) { 
+                box.innerHTML = "<p style='color:red;font-weight:bold;text-align:center;padding:10px;'>Your cart is currently empty.</p>"; 
+                document.getElementById('subtotalLabel').innerText = "K0.00";
+                baseItemsCost = 0;
+                recalculateFares();
+                return; 
+            }
+            
+            box.innerHTML = ''; 
+            baseItemsCost = 0;
+            
+            cart.forEach(i => {
+                baseItemsCost += i.price;
+                box.insertAdjacentHTML('beforeend', `<div class="cart-item-row"><span><b>${i.title}</b> (${i.source})</span><strong>K${i.price.toLocaleString()}.00</strong></div>`);
+            });
+            
+            document.getElementById('subtotalLabel').innerText = `K${baseItemsCost.toLocaleString()}.00`;
+            recalculateFares();
+        }
+
+        function recalculateFares() {
+            const select = document.getElementById('shippingDestinationSelect');
+            const opt = select.options[select.selectedIndex];
+            const fare = parseFloat(opt.value);
+            
+            document.getElementById('shippingPriceValueLabel').innerText = `K${fare.toFixed(2)}`;
+            
+            const grand = baseItemsCost > 0 ? (baseItemsCost + fare) : 0;

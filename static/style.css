@@ -1,0 +1,173 @@
+/* static/style.css */
+:root {
+    --amazon-blue: #0f172a;       /* Deep Navy base header */
+    --amazon-light-blue: #1e293b; /* Sub-header tint */
+    --premium-gold: #ff9900;       /* High-visibility Amazon Gold accent */
+    --vivid-green: #10b981;       /* Operational Success Green */
+    --bg-gray: #eaeded;           /* Amazon signature light grey backdrop background */
+    --text-dark: #0f1111;
+    --card-border: #ddd;
+}
+
+* { box-sizing: border-box; font-family: "Amazon Ember", Arial, sans-serif; margin: 0; padding: 0; }
+body { background-color: var(--bg-gray); color: var(--text-dark); padding-bottom: 40px; }
+
+/* Amazon Top Navbar Header Utility Row */
+header {
+    background-color: var(--amazon-blue);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+header h1 { font-size: 24px; font-weight: bold; color: white; cursor: pointer; }
+header h1 span { color: var(--premium-gold); }
+
+.search-bar-container {
+    flex-grow: 1;
+    max-width: 600px;
+    display: flex;
+}
+.search-bar-container input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 15px;
+}
+.search-bar-container button {
+    background-color: var(--premium-gold);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Amazon Category Strip Banner */
+.sub-nav {
+    background-color: var(--amazon-light-blue);
+    color: white;
+    padding: 8px 20px;
+    font-size: 14px;
+    display: flex;
+    gap: 20px;
+    border-bottom: 4px solid var(--vivid-green);
+}
+.sub-nav span { cursor: pointer; transition: color 0.2s; }
+.sub-nav span:hover { color: var(--premium-gold); }
+
+/* Main Container Component Grid Layout */
+.amazon-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* Amazon Grid Product Card Panels */
+.amazon-card {
+    background-color: white;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.amazon-card h2 { font-size: 19px; font-weight: 700; margin-bottom: 15px; color: var(--text-dark); border-bottom: 1px solid #eee; padding-bottom: 8px; }
+
+label { display: block; font-size: 13px; font-weight: bold; margin-top: 10px; margin-bottom: 4px; }
+input, select { width: 100%; padding: 8px; border: 1px solid #a6a9a9; border-radius: 3px; font-size: 14px; margin-bottom: 8px; }
+input:focus, select:focus { outline: 2px solid var(--premium-gold); }
+
+/* Amazon Themed Buttons */
+.btn-amazon {
+    background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+    border: 1px solid #a88734;
+    color: #111;
+    padding: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.4) inset;
+}
+.btn-amazon:hover { background: linear-gradient(to bottom, #f5d78e, #eeb933); }
+
+.btn-green-action {
+    background: linear-gradient(to bottom, #a7f3d0, #10b981);
+    border: 1px solid #047857;
+    color: white;
+}
+.btn-green-action:hover { background: linear-gradient(to bottom, #6ee7b7, #059669); }
+
+/* Interactive Mapping Dashboard Canvas */
+#map-canvas {
+    width: 100%;
+    height: 250px;
+    background-color: #e5e7eb;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    margin-top: 12px;
+}
+
+/* Trading Log Table Frameworks */
+.trade-table-wrapper {
+    overflow-x: auto;
+    margin-top: 10px;
+}
+.trade-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.trade-table th, .trade-table td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+.trade-table th { background-color: #f3f4f6; font-weight: bold; }
+.badge-buy { color: white; background-color: var(--vivid-green); padding: 2px 6px; border-radius: 3px; font-weight: bold; }
+.badge-sell { color: white; background-color: #ef4444; padding: 2px 6px; border-radius: 3px; font-weight: bold; }
+
+/* Real-Time Live SMS Logs Console Overlay */
+.sms-log-terminal {
+    background-color: #1e1e1e;
+    color: #a3e635; /* Terminal Lime Green text */
+    font-family: 'Courier New', Courier, monospace;
+    padding: 12px;
+    border-radius: 4px;
+    height: 140px;
+    overflow-y: auto;
+    font-size: 12px;
+    margin-top: 10px;
+    border: 2px solid #333;
+}
+.sms-bubble-info {
+    border-bottom: 1px dashed #444;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+}
+
+/* Currency converter dynamic output styling */
+.converter-result {
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 16px;
+    color: var(--forest-green);
+}

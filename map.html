@@ -1,0 +1,193 @@
+<!-- map.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Telemetry Map - ZedChimudzi</title>
+    <style>
+        /* Premium Core Midnight Dark Theme Variables */
+        :root {
+            --dark-bg: #0b0f19;           /* Deep Midnight Onyx Space */
+            --panel-bg: #141b2d;          /* Rich Luxury Indigo Slate Card Background */
+            --amazon-blue: #0f172a;       /* Deep Classic Navy Header */
+            --premium-gold: #ff9900;      /* Neon Gloss Amber Gold Accent */
+            --vivid-green: #10b981;       /* Energetic Mint Green Success */
+            --text-light: #f8fafc;        /* Pure White Text */
+            --text-muted: #94a3b8;        /* Soft Cool Gray Text */
+            --card-border: #1e293b;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--dark-bg); color: var(--text-light); padding-bottom: 40px; }
+        
+        /* Top Navigation Header Bar */
+        header { 
+            background-color: var(--amazon-blue); 
+            color: white; 
+            padding: 14px 20px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--card-border);
+        }
+        header h1 { font-size: 24px; font-weight: bold; cursor: pointer; }
+        header h1 span { color: var(--premium-gold); }
+        
+        /* Category Banner Navigation Sub-Strip Links */
+        .sub-nav { 
+            background-color: #111827; 
+            color: white; 
+            padding: 12px 20px; 
+            font-size: 14px; 
+            display: flex; 
+            gap: 20px; 
+            border-bottom: 4px solid var(--vivid-green); 
+            overflow-x: auto; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .sub-nav span { cursor: pointer; transition: color 0.2s; white-space: nowrap; color: var(--text-muted); }
+        .sub-nav span:hover { color: var(--premium-gold); }
+        
+        .amazon-container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        
+        /* Main Glassmorphism Card Frame */
+        .amazon-card { 
+            background-color: var(--panel-bg); 
+            border: 1px solid var(--card-border); 
+            border-radius: 12px; 
+            padding: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+        }
+        .amazon-card h2 { 
+            font-size: 20px; 
+            font-weight: 700; 
+            margin-bottom: 15px; 
+            border-bottom: 2px solid var(--card-border); 
+            padding-bottom: 10px; 
+            color: white;
+        }
+        
+        label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: var(--text-muted); }
+        input { 
+            flex-grow: 1; 
+            padding: 12px 15px; 
+            background-color: #1f293d; 
+            border: 1px solid #2d3748; 
+            border-radius: 6px; 
+            font-size: 14px; 
+            color: white;
+            transition: all 0.3s;
+        }
+        input:focus { outline: none; border-color: var(--vivid-green); box-shadow: 0 0 10px rgba(16, 185, 129, 0.2); }
+        
+        .btn-amazon { 
+            background: linear-gradient(to bottom, #f97316, var(--premium-gold)); 
+            border: none; 
+            color: #0f172a; 
+            padding: 0 24px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 14px;
+            height: 45px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 153, 0, 0.15);
+        }
+        .btn-amazon:hover { transform: translateY(-1px); box-shadow: 0 6px 15px rgba(255, 153, 0, 0.25); }
+        
+        /* PREMIUM CUSTOM MAP CONTAINER WITH GLOWING ACCENTS */
+        #map-canvas { 
+            width: 100%; 
+            height: 450px; 
+            background-color: #1a1e2c; 
+            border: 2px solid var(--card-border); 
+            border-radius: 8px; 
+            margin-top: 20px; 
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        /* Leaflet Pop-up Overrides to match Dark Skin */
+        .leaflet-popup-content-wrapper { background: #141b2d !important; color: #fff !important; border: 1px solid #10b981 !important; box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important; }
+        .leaflet-popup-tip { background: #141b2d !important; border: 1px solid #10b981 !important; }
+    </style>
+    <!-- Leaflet OpenStreetMap Engine Components -->
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <script src="https://unpkg.com"></script>
+</head>
+<body>
+
+    <!-- Header Panel -->
+    <header>
+        <h1 onclick="window.location.href='/'">Zed<span>chimudzi</span>.zm</h1>
+        <div style="font-size: 14px; color: var(--text-muted);">Logistics Hub: <strong style="color:var(--vivid-green);">Telemetry Live</strong></div>
+    </header>
+
+    <!-- Navigation strip banner -->
+    <div class="sub-nav">
+        <span onclick="window.location.href='/'">📋 Home</span>
+        <span onclick="window.location.href='/dealers'">🚗 ZedDealers</span>
+        <span onclick="window.location.href='/masampo'">🛍️ ZedMasampo Nizii</span>
+        <span onclick="window.location.href='/map'" style="color:var(--premium-gold); font-weight:bold;">📍 Telemetry Map</span>
+    </div>
+
+    <!-- Main Workspace Container -->
+    <div class="amazon-container">
+        <div class="amazon-card">
+            <h2>📍 Live Transit & Delivery Fleet Tracking Map</h2>
+            
+            <div style="display:flex; flex-direction:column; gap:6px;">
+                <label>Enter Transaction Reference / Order ID</label>
+                <div style="display:flex; gap:12px; align-items:center; width:100%;">
+                    <input type="number" id="trackingIdInput" placeholder="e.g. 1" value="1">
+                    <button class="btn-amazon" onclick="pollTrackingData()">Query Logistics Map</button>
+                </div>
+            </div>
+
+            <!-- Dark Map Canvas Node -->
+            <div id="map-canvas"></div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Leaflet Map Centered around Lusaka, Zambia coordinates
+        let map = L.map('map-canvas', { attributionControl: false }).setView([-15.4167, 28.2833], 13);
+        
+        // PREMIUM DARK SKIN MAP TILES LOADING LAYER (CartoDB Dark Matter)
+        L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
+            maxZoom: 20
+        }).addTo(map);
+
+        // Add a clean initial anchor marker on the central hub node
+        let marker = L.marker([-15.4167, 28.2833]).addTo(map)
+            .bindPopup("<b style='color:#ff9900;'>Central Transit Fleet Hub</b><br>Lusaka Headquarters Depot.")
+            .openPopup();
+
+        async function pollTrackingData() {
+            const orderId = document.getElementById('trackingIdInput').value;
+            if(!orderId) return alert("Please supply an active Order tracking parameter index value.");
+
+            try {
+                const response = await fetch(`/api/tracking/${orderId}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const newPos = [data.lat, data.lng];
+                    
+                    // Smoothly animate and update marker coordinate positions on layout views
+                    marker.setLatLng(newPos)
+                        .setPopupContent(`<b style='color:#10b981;'>Live Vehicle Position Vector:</b><br><span style='color:#f8fafc;'>${data.tracking_status}</span>`)
+                        .openPopup();
+                    
+                    // Fly smoothly to the new position coordinate
+                    map.flyTo(newPos, 14, { animate: true, duration: 1.5 });
+                } else {
+                    alert("No telemetry metadata matching this specific transactional reference order signature was found inside your SQL storage registry nodes.");
+                }
+            } catch (err) {
+                console.error("Logistics map tracking synchronization connection error:", err);
+            }
+        }
+    </script>
+</body>
+</html>

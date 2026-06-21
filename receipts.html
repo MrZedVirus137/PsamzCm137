@@ -1,0 +1,79 @@
+<!-- receipts.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Statements - ZedChimudzi</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #eaeded; color: #0f1111; padding-bottom: 40px; }
+        header { background-color: #0f172a; color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 24px; font-weight: bold; color: white; cursor: pointer; }
+        header h1 span { color: #ff9900; }
+        .sub-nav { background-color: #1e293b; color: white; padding: 10px 20px; font-size: 14px; display: flex; gap: 20px; border-bottom: 4px solid #10b981; }
+        .sub-nav span { cursor: pointer; }
+        .amazon-container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
+        .amazon-card { background-color: white; border: 1px solid #ddd; border-radius: 4px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .amazon-card h2 { font-size: 19px; font-weight: 700; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .receipt-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        .receipt-table th, .receipt-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        .receipt-table th { background-color: #f8fafc; font-weight: bold; color: #475569; }
+        .status-settled { color: #10b981; font-weight: bold; background: #ecfdf5; padding: 3px 8px; border-radius: 12px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header><h1 onclick="window.location.href='/'">Zed<span>chimudzi</span>.zm</h1></header>
+    <div class="sub-nav">
+        <span onclick="window.location.href='/'">📋 Home</span>
+        <span onclick="window.location.href='/dealers'">🚗 ZedDealers</span>
+        <span onclick="window.location.href='/masapo'">🛍️ ZedMasapo</span>
+        <span onclick="window.location.href='/receipts'" style="color:#ff9900; font-weight:bold;">🧾 Receipts Summary</span>
+    </div>
+    <div class="amazon-container">
+        <div class="amazon-card">
+            <h2>🧾 Your Personal Unified Statement Summary</h2>
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Item Description</th>
+                        <th>Source Module Channel</th>
+                        <th>Price Amount (ZMW)</th>
+                        <th>Billing Status</th>
+                    </tr>
+                </thead>
+                <tbody id="receiptsTableBody">
+                    <tr><td colspan="5" style="text-align:center; color:#666;">Querying database statements...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        const token = localStorage.getItem('zed_token');
+        if (!token) window.location.href = '/login';
+        async function loadStatementHistory() {
+            const response = await fetch(`/api/receipts/list?token=${token}`);
+            const data = await response.json();
+            const tbody = document.getElementById('receiptsTableBody');
+            tbody.innerHTML = '';
+            if(data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#ef4444; font-weight:bold; padding:20px;">No transactions logged inside this account yet. Post items or buy a book to generate receipts!</td></tr>`;
+                return;
+            }
+            data.forEach(order => {
+                tbody.insertAdjacentHTML('beforeend', `
+                    <tr>
+                        <td><b>#00${order.order_id}</b></td>
+                        <td>${order.item_name}</td>
+                        <td><span style="color:#1e3a8a; font-weight:500;">${order.source_platform}</span></td>
+                        <td style="font-weight:bold; color:#b45309;">K${order.price.toFixed(2)}</td>
+                        <td><span class="status-settled">SETTLED</span></td>
+                    </tr>
+                `);
+            });
+        }
+        loadStatementHistory();
+    </script>
+</body>
+</html>
